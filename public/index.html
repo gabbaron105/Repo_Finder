@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Finder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Repo Finder</h1>
+    <p id="ai-status"></p>
+    <form id="form">
+      <input name="q" type="search" required maxlength="200" aria-label="Czego szukasz?" placeholder="np. edytor wideo w Pythonie">
+      <button>Szukaj</button>
+      <fieldset>
+        <legend>Filtry</legend>
+        <label>Język <input name="language" placeholder="dowolny"></label>
+        <label>Min. gwiazdek <input name="minStars" type="number" min="0"></label>
+        <label>Aktywny od <input name="pushedAfter" type="date"></label>
+        <label>Sortuj
+          <select name="sort">
+            <option value="">trafność</option>
+            <option value="stars">gwiazdki</option>
+            <option value="updated">ostatnia aktywność</option>
+            <option value="forks">forki</option>
+          </select>
+        </label>
+        <label><input name="ai" type="checkbox" value="1"> Szukaj z AI</label>
+      </fieldset>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="results"></ul>
+    <button id="more" hidden>Pokaż więcej</button>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

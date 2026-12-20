@@ -1,0 +1,8 @@
+/* Tymczasowy wygląd. Właściwe UI w następnym etapie. */
+[hidden] { display: none !important; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 1rem; }
+main { max-width: 50rem; margin: auto; }
+fieldset { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+#results { list-style: none; padding: 0; }
+#results > li { border-top: 1px solid #ccc; padding: 1rem 0; overflow-wrap: anywhere; }
+pre { background: #eee; padding: .5rem; white-space: pre-wrap; }

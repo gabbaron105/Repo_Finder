@@ -1,0 +1,13 @@
+{
+  "name": "repo-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wyszukiwarka ciekawych projektów z GitHuba z opisami od AI",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
+  }
+}

@@ -2,6 +2,8 @@
 
 Wyszukiwarka ciekawych projektów z GitHuba. Wpisujesz zwykłym zdaniem, czego szukasz, a AI wyjaśnia, czym jest projekt i jak go uruchomić.
 
+Gdy wpiszesz dokładną nazwę użytkownika GitHuba, zobaczysz też jego profil ze statystykami i analizą AI.
+
 ## Uruchomienie
 
 Wymaga Node.js 22.9 lub nowszego. Nie ma zależności do instalowania.

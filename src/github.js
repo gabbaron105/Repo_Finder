@@ -41,6 +41,7 @@ function toRepo(r) {
     topics: r.topics ?? [],
     license: r.license?.spdx_id ?? null,
     archived: r.archived,
+    fork: r.fork,
     pushedAt: r.pushed_at,
   };
 }
@@ -72,4 +73,34 @@ export async function getReadme(fullName) {
     if (err.status === 404) return null; // projekt bez README
     throw err;
   }
+}
+
+// Login GitHuba: litery, cyfry i myślniki, maks. 39 znaków.
+export const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+
+function toUser(u) {
+  return {
+    login: u.login,
+    url: u.html_url,
+    type: u.type, // "User" albo "Organization"
+    name: u.name ?? '',
+    bio: u.bio ?? '',
+    company: u.company ?? '',
+    blog: u.blog ?? '',
+    publicRepos: u.public_repos,
+    followers: u.followers,
+    following: u.following,
+    createdAt: u.created_at,
+    updatedAt: u.updated_at,
+  };
+}
+
+export async function getUser(login) {
+  return toUser(await (await request(`/users/${login}`)).json());
+}
+
+/** Najwyżej 100 ostatnio aktualizowanych publicznych repozytoriów. */
+export async function getUserRepos(login) {
+  const data = await (await request(`/users/${login}/repos?sort=pushed&per_page=100`)).json();
+  return data.map(toRepo);
 }
